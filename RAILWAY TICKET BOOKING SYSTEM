@@ -1,0 +1,115 @@
+/*
+    MINI PROJECT: RAILWAY TICKET BOOKING SYSTEM
+    Developed By: Sujal pandey-10405
+    Features:Uses 1D array to manage seats
+                  2.Displays seat availability
+                  3.Allows seat booking
+                 4. Allows seat cancellation
+                 5. Prevents double booking
+                  6. Menu-driven program using switch case
+/* 
+#include <stdio.h>
+#define TOTAL_SEATS 10
+int seats[TOTAL_SEATS];
+void initializeSeats();
+void displaySeats();
+void bookSeat();
+void cancelSeat();
+
+int main() {
+    int choice;
+    do {
+        printf("\n===== Railway Ticket Booking System =====\n");
+        printf("1. Display Seat Status\n");
+        printf("2. Book Seat\n");
+        printf("3. Cancel Seat\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1:
+                displaySeats();
+                break;
+            case 2:
+                bookSeat();
+                break;
+            case 3:
+                cancelSeat();
+                break;
+            case 4:
+                printf("Thank you for using the system.\n");
+                break;
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+void initializeSeats() {
+    for (int i = 0; i < TOTAL_SEATS; i++) {
+        seats[i] = 0;
+    }
+}
+void displaySeats() {
+    printf("\nSeat Availability:\n");
+    for (int i = 0; i < TOTAL_SEATS; i++) {
+        if (seats[i] == 0)
+            printf("Seat %d : Available\n", i + 1);
+        else
+            printf("Seat %d : Booked\n", i + 1);
+    }
+}
+void bookSeat() {
+    int seatNo;
+    printf("Enter seat number to book (1-%d): ", TOTAL_SEATS);
+    scanf("%d", &seatNo);
+
+    if (seatNo < 1 || seatNo > TOTAL_SEATS) {
+        printf("Invalid seat number!\n");
+    } else if (seats[seatNo - 1] == 1) {
+        printf("Seat already booked!\n");
+    } else {
+        seats[seatNo - 1] = 1;
+        printf("Seat %d booked successfully.\n", seatNo);
+    }
+}
+void cancelSeat() {
+    int seatNo;
+    printf("Enter seat number to cancel (1-%d): ", TOTAL_SEATS);
+    scanf("%d", &seatNo);
+
+    if (seatNo < 1 || seatNo > TOTAL_SEATS) {
+        printf("Invalid seat number!\n");
+    } else if (seats[seatNo - 1] == 0) {
+        printf("Seat is not booked yet!\n");
+    } else {
+        seats[seatNo - 1] = 0;
+        printf("Seat %d cancelled successfully.\n", seatNo);
+    }
+}
+/*
+---------------- SAMPLE OUTPUT ----------------
+
+===== Railway Ticket Booking System =====
+1. Display Seat Status
+2. Book Seat
+3. Cancel Seat
+4. Exit
+Enter your choice: 1
+Seat Availability:
+Seat 1 : Available
+Seat 2 : Available
+Seat 3 : Available
+Seat 4 : Available
+Seat 5 : Booked
+Seat 6 : Available
+Seat 7 : Available
+Seat 8 : Available
+Seat 9 : Available
+Seat 10 : Available
+Enter your choice: 2
+Enter seat number to book (1-10): 5
+Seat 5 booked successfully. 
+-----------------------------------------------
+*/
+
